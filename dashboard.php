@@ -26,6 +26,7 @@ if (isset($_POST['upload'])) {
     $fileName = $_FILES['file']['name'];
     $fileTmp  = $_FILES['file']['tmp_name'];
     $fileSize = $_FILES['file']['size'];
+    $newfilename = session_id().("_").$fileName;
 
     $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
     $allowed = ["jpg", "jpeg", "png", "pdf"];
@@ -44,7 +45,7 @@ if (isset($_POST['upload'])) {
         mkdir("uploads");
     }
 
-    move_uploaded_file($fileTmp, "uploads/" . $fileName);
+    move_uploaded_file($fileTmp, "uploads/" . $newfilename);
     echo "File uploaded successfully!";
 }
 ?>
