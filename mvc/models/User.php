@@ -2,7 +2,7 @@
 require_once __DIR__ . '/Database.php';
 
 class User {
-    private $db;
+    public $db;
     
     public function __construct() {
         $this->db = new Database();

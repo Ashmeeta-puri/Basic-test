@@ -1,0 +1,55 @@
+<h1>Simple REST API Test</h1>
+
+<h2>Test API:</h2>
+<button onclick="getUsers()">GET All Users</button>
+<button onclick="getUser()">GET User 1</button>
+<button onclick="createUser()">POST Create User</button>
+<button onclick="updateUser()">PUT Update User 1</button>
+<button onclick="deleteUser()">DELETE User 1</button>
+
+<h2>Result:</h2>
+<pre id="result"></pre>
+
+<script>
+function show(data) {
+    document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+}
+
+async function getUsers() {
+    const response = await fetch('users.php');
+    const data = await response.json();
+    show(data);
+}
+
+async function getUser() {
+    const response = await fetch('users.php?id=1');
+    const data = await response.json();
+    show(data);
+}
+
+async function createUser() {
+    const user = {username: 'test', email: 'test@test.com', dob: '1990-01-01', password: 'password123'};
+    const response = await fetch('users.php', {
+        method: 'POST',
+        body: JSON.stringify(user)
+    });
+    const data = await response.json();
+    show(data);
+}
+
+async function updateUser() {
+    const user = {username: 'updated', email: 'updated@test.com', dob: '1990-01-01'};
+    const response = await fetch('users.php?id=1', {
+        method: 'PUT',
+        body: JSON.stringify(user)
+    });
+    const data = await response.json();
+    show(data);
+}
+
+async function deleteUser() {
+    const response = await fetch('users.php?id=1', {method: 'DELETE'});
+    const data = await response.json();
+    show(data);
+}
+</script>
